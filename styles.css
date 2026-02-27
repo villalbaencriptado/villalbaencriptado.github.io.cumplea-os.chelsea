@@ -1,0 +1,379 @@
+/* ══════════════════════════════════════════════════
+   VARIABLES
+══════════════════════════════════════════════════ */
+:root {
+  --pink-soft:   #f4c2d7;
+  --purple-soft: #c3b1e1;
+  --wine:        #7b2d43;
+  --cream:       #fbf7f4;
+  --text-dark:   #3a2f35;
+}
+
+/* ══════════════════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════════════════ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, var(--cream) 0%, #fce6ee 55%, #eee3f6 100%);
+}
+
+/* Blobs decorativos de fondo */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  animation: float 9s ease-in-out infinite;
+  filter: blur(2px);
+}
+
+.b1 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, #f4c2d766, transparent 70%);
+  top: -120px;
+  right: -140px;
+  animation-delay: 0s;
+}
+
+.b2 {
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, #c3b1e166, transparent 70%);
+  bottom: 5%;
+  left: -90px;
+  animation-delay: 3.5s;
+}
+
+.b3 {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, #f4c2d744, transparent 70%);
+  top: 45%;
+  left: 28%;
+  animation-delay: 6s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-22px) scale(1.05); }
+}
+
+/* Contenido hero */
+.hero-content {
+  text-align: center;
+  z-index: 1;
+  padding: 2rem;
+  animation: heroIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 300;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--wine);
+  opacity: 0.65;
+  margin-bottom: 1.5rem;
+  animation: heroIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 9vw, 7.5rem);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--wine);
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin-bottom: 1.5rem;
+  animation: heroIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.hero-sub {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--text-dark);
+  opacity: 0.6;
+  letter-spacing: 0.5px;
+  animation: heroIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+.scroll-hint {
+  margin-top: 3.5rem;
+  font-size: 1.4rem;
+  color: var(--wine);
+  opacity: 0.4;
+  animation: bounce 2.2s ease-in-out infinite,
+             heroIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(10px); }
+}
+
+/* ══════════════════════════════════════════════════
+   CASCADE (contenedor)
+══════════════════════════════════════════════════ */
+.cascade {
+  padding: 2rem 0 4rem;
+}
+
+/* ══════════════════════════════════════════════════
+   BLOCK
+══════════════════════════════════════════════════ */
+.block {
+  display: flex;
+  gap: 3rem;
+  padding: 4rem 12%;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 28px;
+  margin: 3rem 5%;
+  box-shadow: 0 8px 30px rgba(123, 45, 67, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  position: relative;
+  align-items: center;
+
+  /* Estado inicial — animación de entrada */
+  opacity: 0;
+  transform: translateY(55px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.block.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Orden invertido */
+.block--reversed {
+  flex-direction: row-reverse;
+}
+
+/* ── Separador decorativo ── */
+.block::before {
+  content: "";
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(to right, var(--pink-soft), var(--purple-soft));
+  position: absolute;
+  top: 30px;
+  left: 12%;
+  border-radius: 10px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+
+.block.visible::before {
+  transform: scaleX(1);
+}
+
+/* ── Imagen ── */
+.block__image {
+  flex: 0 0 45%;
+  border-radius: 20px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(-45px);
+  transition:
+    opacity  0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.block--reversed .block__image {
+  transform: translateX(45px);
+}
+
+.block.visible .block__image {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.block__image img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.block__image:hover img {
+  transform: scale(1.05);
+}
+
+/* ── Texto ── */
+.block__text {
+  flex: 1;
+  opacity: 0;
+  transform: translateX(45px);
+  transition:
+    opacity  0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s;
+}
+
+.block--reversed .block__text {
+  transform: translateX(-45px);
+}
+
+.block.visible .block__text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.block__text h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--wine);
+  letter-spacing: 1px;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  margin-bottom: 1.25rem;
+  line-height: 1.25;
+}
+
+.block__text p {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.85;
+  color: var(--text-dark);
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+/* ══════════════════════════════════════════════════
+   FINAL MESSAGE
+══════════════════════════════════════════════════ */
+.final {
+  text-align: center;
+  padding: 7rem 2rem 8rem;
+  background: linear-gradient(to bottom, transparent, rgba(244, 194, 215, 0.18));
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity  0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.final.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.final-ornament {
+  display: inline-block;
+  font-size: 1.6rem;
+  color: var(--pink-soft);
+  margin-bottom: 1.8rem;
+  animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.final h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-style: italic;
+  color: var(--wine);
+  margin-bottom: 1.2rem;
+}
+
+.final p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--text-dark);
+  opacity: 0.7;
+  line-height: 1.9;
+  max-width: 480px;
+  margin: 0 auto 1.8rem;
+}
+
+.final-from {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--wine);
+  opacity: 0.55;
+}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+@media (max-width: 820px) {
+  .block {
+    flex-direction: column !important;
+    padding: 3.5rem 8%;
+    margin: 2rem 4%;
+    gap: 2rem;
+  }
+
+  /* En mobile las animaciones van vertical, no horizontal */
+  .block__image,
+  .block--reversed .block__image {
+    flex: none;
+    width: 100%;
+    transform: translateY(-25px) !important;
+  }
+
+  .block.visible .block__image {
+    transform: translateY(0) !important;
+  }
+
+  .block__text,
+  .block--reversed .block__text {
+    transform: translateY(25px) !important;
+  }
+
+  .block.visible .block__text {
+    transform: translateY(0) !important;
+  }
+
+  .block__image img {
+    height: 260px;
+  }
+
+  .block::before {
+    left: 8%;
+  }
+}
